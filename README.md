@@ -1,41 +1,45 @@
-# GATE 2027 CSE Prep Tracker
+# GATE 2027 · CSE Prep Tracker
 
-A minimal, mobile-first tracker for GATE 2027 CS preparation. Single static HTML
-file, no build step, no backend — all data stays in your phone's browser
-(`localStorage`).
+A single-file, mobile-friendly GATE preparation tracker for GitHub Pages. No build step or external dependencies are required.
 
-## Deploy to GitHub Pages
+## Deploy / update on GitHub Pages
 
-1. Create a new GitHub repository (public or private, Pages works with both on
-   most plans).
-2. Add `index.html` to the root of the repository (rename if needed — it must
-   be called `index.html` for Pages to serve it at the site root).
-3. Commit and push.
-4. In the repo, go to **Settings → Pages**, set **Source** to the branch you
-   pushed (usually `main`) and folder `/ (root)`.
-5. Wait a minute for Pages to build, then open the URL GitHub gives you
-   (something like `https://yourusername.github.io/your-repo/`) on your phone.
-6. Optional: add it to your Android home screen (browser menu → "Add to Home
-   screen") so it opens like an app.
+1. Download and extract this ZIP.
+2. Replace the existing repository's `index.html` with the supplied `index.html`.
+3. Commit and push to the **same GitHub Pages repository and URL**.
+4. Open the existing website using the same browser/device to continue using its saved data.
 
-No other configuration is needed — there's no build tool, no base-path
-setting, and nothing to install.
+## Existing data compatibility
 
-## Data & backups
+The app deliberately retains the original storage key, `gate2027tracker.v1`, and the original Phase 1 checklist structure. Your existing Phase 1 syllabus ticks and daily question logs should therefore continue to load when this new `index.html` is deployed at the same website URL in the same browser.
 
-Everything is stored in your browser's `localStorage`, scoped to that exact
-URL. That means:
+The old Phase 2 and Phase 3 fields are no longer shown in the interface. They are not needed by the redesigned workflow.
 
-- Clearing your browser's site data for that URL erases your tracker.
-- Using a different browser or device starts fresh.
-- Use **Settings → Export data** every so often to download a
-  `gate-2027-backup.json` file, and **Import data** to restore it (same
-  device or a new one).
+**Before replacing the live site, open the current site and use Settings → Export data.** Keep that JSON backup somewhere safe.
 
-## Editing later
+## Features
 
-The whole app is one file (`index.html`) with plain HTML/CSS/JS — no
-dependencies, no package manager. Open it in any editor to tweak subjects,
-checklist items, or styling; the `SUBJECTS` array and the `PHASE*_FIELDS`
-arrays near the top of the `<script>` block control what shows up in each
-phase.
+- Dashboard with syllabus, question-practice, mock-test and task overview
+- Syllabus completion tracker retaining the original Phase 1 subjects and checklist fields
+- Mock Test Library with unlimited entries and question-wise analysis
+- Per-question subject/topic, time spent, platform average benchmark, result, mistake category and remarks
+- Automatic test summaries for correct/incorrect/unattempted questions, timing bands and mistake categories
+- Overall performance analytics across recorded tests
+- Daily question heatmap, totals, streak and editable daily logs
+- Recurring daily tasks and one-time tasks with deadlines
+- Shortcut to add a question/topic from a mock test directly to the Study Queue
+- JSON export/import backup
+
+## Data storage
+
+This remains a static GitHub Pages application. Data is saved in this browser's `localStorage`, scoped to the exact website URL. It is not synchronized automatically between devices or browsers. Use Settings → Export data regularly, and Import backup to restore it elsewhere.
+
+## Timing classification
+
+Question timing is classified only when both actual time and the platform's average benchmark are entered:
+
+- Faster: less than 75% of the benchmark
+- Around average: 75% to 125% of the benchmark
+- Slower: more than 125% of the benchmark
+
+These thresholds are transparent defaults and can be adjusted in the JavaScript if desired.

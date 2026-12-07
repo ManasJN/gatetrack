@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f7f3">
 <title>GATE 2027 · Prep Tracker</title>
 <style>
+
   :root{
     --bg:#f5f6f3;
     --surface:#ffffff;
@@ -280,644 +282,194 @@
 
   input[type=file]{font-size:13px;}
   .settings-desc{font-size:12.5px; color:var(--ink-muted); margin:6px 0 14px; line-height:1.5;}
+
+
+/* ===== GATE 2027 redesign ===== */
+:root{--shell-max:1040px;--accent:#26745b;--accent-soft:#dcefe5;--accent-soft2:#edf6f0;--bg:#f4f7f3;--surface:#fff;--ink:#17231c;--ink-muted:#66736a;--line:#e1e9e2;--line-strong:#cbd8ce;--radius:14px;--radius-lg:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#111813;--surface:#1a241d;--ink:#e7f0e8;--ink-muted:#a3b1a6;--line:#2b3a2e;--line-strong:#405343;--accent:#79c99d;--accent-soft:rgba(121,201,157,.17);--accent-soft2:rgba(121,201,157,.09)}}
+#shell{max-width:var(--shell-max);padding-bottom:78px}
+#topbar{padding:18px 28px 14px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:20px}
+#topbar h1{font-size:20px;letter-spacing:-.04em}
+#topbar .sub{margin:0}
+#main{padding:28px;max-width:100%;width:100%}
+#bottomnav .inner{max-width:1040px;padding:8px 20px calc(8px + env(safe-area-inset-bottom));gap:8px}
+#bottomnav button{font-size:13px;padding:11px 8px}
+h2.section-title{margin-top:26px}
+.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:2px 0 26px}
+.welcome h2,.page-heading h2{font-size:clamp(25px,4vw,34px);letter-spacing:-.045em;margin:5px 0 7px}
+.welcome p,.page-heading p{color:var(--ink-muted);margin:0;font-size:14px;line-height:1.5}
+.eyebrow{font-size:10px;letter-spacing:.13em;font-weight:800;color:var(--accent)}
+.live-dot{font-size:11px;color:var(--accent);background:var(--accent-soft2);border-radius:99px;padding:8px 11px;white-space:nowrap}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 25px}
+.stats-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}
+.stat-card span,.stat-card small{display:block;color:var(--ink-muted);font-size:12px}
+.stat-card strong{display:block;font-size:clamp(23px,3vw,31px);letter-spacing:-.04em;margin:7px 0 3px;overflow-wrap:anywhere}
+.stat-card small{font-size:11px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 12px}
+.section-head h3{font-size:19px;margin:4px 0 0;letter-spacing:-.025em}
+.text-btn,.back-link{border:0;background:none;color:var(--accent);font-size:13px;font-weight:700;cursor:pointer;padding:7px 0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:10px 0}
+.panel-top,.heading-row,.progress-line,.subject-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.page-heading{margin:2px 0 20px}
+.page-heading .heading-row{align-items:center}
+.page-heading h2{margin-bottom:5px}
+.muted{color:var(--ink-muted)}.small{font-size:11px}
+.progress-panel{padding:20px}
+.progress-line strong{font-size:27px;color:var(--accent)}
+.progress-line span{font-size:12px;color:var(--ink-muted)}
+.progress-track,.score-bar{height:9px;background:var(--accent-soft2);border-radius:20px;overflow:hidden;margin-top:12px}
+.progress-track i,.score-bar i{display:block;height:100%;background:var(--accent);border-radius:20px}
+.subject-panel{padding:17px 18px}
+.subject-head{margin-bottom:14px}
+.subject-head strong{font-size:14px}
+.status{font-size:10px;color:var(--ink-muted);background:var(--bg);padding:5px 8px;border-radius:20px}
+.status.done{color:#23804f;background:#e4f4e9}.status.doing{color:#9a7021;background:#faf1d9}
+.check-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.check-item{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:12px;color:var(--ink-muted);cursor:pointer}
+.check-item.checked{background:var(--accent-soft2);color:var(--accent);border-color:var(--accent-soft)}
+.check-item input{accent-color:var(--accent)}
+.heatmap-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,13px);grid-auto-columns:13px;gap:4px;overflow-x:auto;padding:6px 1px}
+.hm-cell{width:13px;height:13px;min-width:13px;border:0;border-radius:3px;background:#171d19;padding:0}
+.hm-cell.lvl0{background:#171d19}.hm-cell.lvl1{background:#14532d}.hm-cell.lvl2{background:#23834b}.hm-cell.lvl3{background:#69c98b}.hm-cell.lvl4{background:#b9efc9}
+.hm-cell.future{opacity:.12}
+.heatmap-legend{display:flex;align-items:center;gap:5px;justify-content:flex-end;margin-top:10px;color:var(--ink-muted);font-size:10px}
+.heatmap-legend .hm-cell{display:inline-block}
+.test-card,.activity-row{width:100%;display:flex;align-items:center;gap:15px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:16px;margin:9px 0;color:var(--ink);cursor:pointer}
+.test-card:hover,.activity-row:hover{border-color:var(--accent)}
+.test-card-main{flex:1;min-width:0}.test-title{font-size:14px;font-weight:750;margin-bottom:5px}
+.test-score{text-align:right}.test-score strong{display:block;font-size:22px}.test-score span{font-size:10px;color:var(--ink-muted)}
+.chevron{font-size:22px;color:var(--ink-faint)}
+.btn{border:0;border-radius:10px;padding:11px 15px;font-size:13px;font-weight:750;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff}.btn.secondary{background:var(--accent-soft);color:var(--accent)}.btn.danger{background:var(--danger-soft);color:var(--danger)}
+.small-btn{padding:7px 10px;background:var(--accent-soft);color:var(--accent)}
+.empty{color:var(--ink-muted);font-size:13px;line-height:1.6;padding:12px 4px}
+.activity-row{padding:12px 14px;margin:7px 0}.activity-row>span:first-child{flex:1}.activity-row strong,.activity-row small{display:block}.activity-row small{font-size:10px;color:var(--ink-muted);margin-top:3px}.activity-row>b{white-space:nowrap}.activity-row b small{display:inline}
+.field{margin:12px 0}.field label{display:block;font-size:11px;font-weight:750;color:var(--ink-muted);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);border-radius:9px;padding:10px 11px;font:inherit;font-size:13px;min-width:0}
+.field textarea{resize:vertical}
+.modal-sheet{max-width:1000px;border-radius:18px 18px 0 0;padding:22px;max-height:92vh}
+#modal-root{z-index:50}.modal-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:15px}.modal-head h3{margin:4px 0;font-size:21px}
+.icon-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink-muted);border-radius:8px;width:34px;height:34px;font-size:19px;cursor:pointer}
+.icon-btn.subtle{border:0;background:transparent}
+.form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px}
+.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.form-actions .btn{min-width:130px}
+.question-editor-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}
+.question-editor-head p{margin:4px 0}
+.table-scroll{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:480px}
+.question-table,.detail-table{border-collapse:collapse;width:100%;font-size:11px;min-width:900px}
+.question-table th,.detail-table th{position:sticky;top:0;background:var(--bg);z-index:1;text-align:left;color:var(--ink-muted);font-size:10px;padding:9px;border-bottom:1px solid var(--line)}
+.question-table td,.detail-table td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+.question-table input,.question-table select{width:100%;min-width:76px;padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:11px}
+.question-table .qsubject{min-width:140px}.question-table .qtopic{margin-top:4px;min-width:140px}
+.question-table .qnum{font-weight:800;color:var(--ink-muted);text-align:center}
+.detail-table small{display:block;color:var(--ink-muted);margin-top:3px;max-width:190px}
+.metric-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.metric-row:last-of-type{border:0}.green{color:#23834b!important}.red{color:#b84a43!important}
+.score-row{display:grid;grid-template-columns:minmax(120px,1.2fr) minmax(80px,2fr) 45px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}
+.score-row small{display:block;color:var(--ink-muted);font-size:10px;margin-top:3px}.score-bar{margin:0;height:7px}
+.task-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+.task-item:last-child{border:0}.task-item label{display:flex;align-items:flex-start;gap:9px;flex:1;cursor:pointer}.task-item input{margin-top:3px;accent-color:var(--accent)}.task-item label small{display:block;color:var(--ink-muted);font-size:10px;margin-top:4px}.task-item.is-done label span,.completed span{text-decoration:line-through;color:var(--ink-faint)}
+.task-due{font-size:10px;color:var(--ink-muted)}.task-due.overdue{color:var(--danger);font-weight:800}
+.task-line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.task-line:last-child{border:0}.task-line small{color:var(--ink-muted);font-size:10px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:30px;padding:7px 9px;font-size:11px}.chip input{accent-color:var(--accent)}
+.button-stack{display:flex;gap:10px;flex-wrap:wrap}.file-btn{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.file-btn input{display:none}
+.back-link{margin-bottom:12px}
+#toast{position:fixed;bottom:86px;left:50%;transform:translate(-50%,10px);background:#17231c;color:#fff;padding:10px 16px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:80;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){#topbar{padding:15px 17px}#main{padding:20px 15px 30px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stats-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.stat-card{padding:13px}.stat-card strong{font-size:23px}.check-grid{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.modal-sheet{padding:17px;max-height:94vh}#bottomnav .inner{padding-left:4px;padding-right:4px;gap:2px}#bottomnav button{font-size:10px;padding:10px 2px}.test-card{padding:13px;gap:9px}.page-heading .heading-row{align-items:flex-start}.score-row{grid-template-columns:minmax(100px,1fr) minmax(50px,1fr) 38px;gap:7px}}
+@media(max-width:390px){#bottomnav button{font-size:9px}.stats-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.stat-card span{font-size:10px}.stat-card strong{font-size:19px}.form-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <div id="shell">
-  <div id="topbar">
-    <h1>GATE 2027 · CS</h1>
-    <div class="sub" id="topbar-sub">Preparation overview</div>
-  </div>
+  <div id="topbar"><h1>GATE 2027 · CS</h1><div class="sub" id="topbar-sub">Preparation overview</div></div>
   <div id="main"></div>
-  <div id="bottomnav">
-    <div class="inner">
-      <button data-view="home">Home</button>
-      <button data-view="phases">Phases</button>
-      <button data-view="questions">Questions</button>
-      <button data-view="settings">Settings</button>
-    </div>
-  </div>
+  <div id="bottomnav"><div class="inner">
+    <button data-view="dashboard" class="active">Dashboard</button>
+    <button data-view="syllabus">Syllabus</button>
+    <button data-view="mocks">Mock Tests</button>
+    <button data-view="analytics">Analytics</button>
+    <button data-view="questions">Questions</button>
+    <button data-view="tasks">Tasks</button>
+    <button data-view="settings">Settings</button>
+  </div></div>
 </div>
-<div id="modal-root">
-  <div class="modal-overlay" id="modal-overlay"></div>
-  <div class="modal-sheet" id="modal-sheet"></div>
-</div>
-
+<div id="modal-root"><div class="modal-overlay" id="modal-overlay"></div><div class="modal-sheet" id="modal-sheet"></div></div>
+<div id="toast" role="status"></div>
 <script>
 (function(){
 "use strict";
-
-/* ======================= CONSTANTS ======================= */
-
-var SUBJECTS = [
-  {id:"engineering-mathematics", name:"Engineering Mathematics"},
-  {id:"discrete-mathematics",    name:"Discrete Mathematics"},
-  {id:"digital-logic",           name:"Digital Logic"},
-  {id:"coa",                     name:"Computer Organization & Architecture"},
-  {id:"programming-ds",          name:"Programming & Data Structures"},
-  {id:"algorithms",              name:"Algorithms"},
-  {id:"toc",                     name:"Theory of Computation"},
-  {id:"compiler-design",         name:"Compiler Design"},
-  {id:"os",                      name:"Operating Systems"},
-  {id:"dbms",                    name:"Databases / DBMS"},
-  {id:"cn",                      name:"Computer Networks"},
-  {id:"aptitude",                name:"General Aptitude"}
-];
-
-var PHASE1_FIELDS = [["lectures","Lectures"],["pyqs","PYQs"],["quizzes","Quizzes"]];
-var PHASE2_FIELDS = [["revision","Revision"],["topicTests","Topic-wise Tests"],["shortNotes","Short Notes"],["subjectTest","Subject Test"]];
-var PHASE3_FIELDS = [["revision","Revision"],["subjectTest","Subject Test"]];
-var PHASE3_GLOBAL_FIELDS = [["multipleSubjectTests","Multiple Subject Tests"],["fullLengthMockSeries","Full-Length Mock Test Series"]];
-
-var STORAGE_KEY = "gate2027tracker.v1";
-
-/* ======================= STATE ======================= */
-
-function defaultState(){
-  var phase1={}, phase2={}, phase3subjects={};
-  SUBJECTS.forEach(function(s){
-    phase1[s.id]={lectures:false,pyqs:false,quizzes:false};
-    phase2[s.id]={revision:false,topicTests:false,shortNotes:false,subjectTest:false};
-    phase3subjects[s.id]={revision:false,subjectTest:false};
-  });
-  return {
-    version:1,
-    phase1:phase1,
-    phase2:phase2,
-    phase3:{subjects:phase3subjects, global:{multipleSubjectTests:false,fullLengthMockSeries:false}},
-    questionLogs:{}
-  };
-}
-
-// Shallow-fill any missing keys from `def` into `obj`, without touching existing values.
-// Keeps old backups forward-compatible if subjects/fields are added later.
-function fillMissing(obj, def){
-  if(typeof def !== "object" || def===null) return obj===undefined ? def : obj;
-  if(typeof obj !== "object" || obj===null) obj = Array.isArray(def) ? [] : {};
-  Object.keys(def).forEach(function(k){
-    obj[k] = fillMissing(obj[k], def[k]);
-  });
-  return obj;
-}
-
-var state = null;
-
-function loadState(){
-  var raw;
-  try{ raw = localStorage.getItem(STORAGE_KEY); }catch(e){ raw = null; }
-  var parsed = null;
-  if(raw){
-    try{ parsed = JSON.parse(raw); }catch(e){ parsed = null; }
-  }
-  var def = defaultState();
-  if(!parsed) return def;
-  return fillMissing(parsed, def);
-}
-
-function saveState(){
-  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-  catch(e){ /* storage unavailable - silently ignore, data stays in memory for this session */ }
-}
-
-/* ======================= HELPERS ======================= */
-
-function pct(done,total){ return total===0 ? 0 : Math.round((done/total)*100); }
-
-function subjectStatus(doneCount, total){
-  if(doneCount===0) return "notstarted";
-  if(doneCount===total) return "complete";
-  return "progress";
-}
-function statusLabel(status){
-  if(status==="complete") return "Complete";
-  if(status==="progress") return "In progress";
-  return "Not started";
-}
-
-function subjectName(id){
-  for(var i=0;i<SUBJECTS.length;i++) if(SUBJECTS[i].id===id) return SUBJECTS[i].name;
-  return id;
-}
-
-function pad2(n){ return n<10 ? "0"+n : ""+n; }
-function fmtDateKey(d){ return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate()); }
-function todayKey(){ return fmtDateKey(new Date()); }
-function parseDateKey(key){
-  var parts = key.split("-");
-  return new Date(parseInt(parts[0],10), parseInt(parts[1],10)-1, parseInt(parts[2],10));
-}
-function fmtDateLong(d){
-  var months=["January","February","March","April","May","June","July","August","September","October","November","December"];
-  return d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();
-}
-
-function countPhase1(){
-  var done=0, total=0, perSubject={};
-  SUBJECTS.forEach(function(s){
-    var item = state.phase1[s.id];
-    var c=0;
-    PHASE1_FIELDS.forEach(function(f){ total++; if(item[f[0]]){done++; c++;} });
-    perSubject[s.id]=c;
-  });
-  return {done:done, total:total, perSubject:perSubject};
-}
-function countPhase2(){
-  var done=0, total=0, perSubject={};
-  SUBJECTS.forEach(function(s){
-    var item = state.phase2[s.id];
-    var c=0;
-    PHASE2_FIELDS.forEach(function(f){ total++; if(item[f[0]]){done++; c++;} });
-    perSubject[s.id]=c;
-  });
-  return {done:done, total:total, perSubject:perSubject};
-}
-function countPhase3(){
-  var done=0, total=0, perSubject={};
-  SUBJECTS.forEach(function(s){
-    var item = state.phase3.subjects[s.id];
-    var c=0;
-    PHASE3_FIELDS.forEach(function(f){ total++; if(item[f[0]]){done++; c++;} });
-    perSubject[s.id]=c;
-  });
-  PHASE3_GLOBAL_FIELDS.forEach(function(f){ total++; if(state.phase3.global[f[0]]) done++; });
-  return {done:done, total:total, perSubject:perSubject};
-}
-
-function completedSubjectCount(perSubject, itemsPerSubject){
-  var n=0;
-  SUBJECTS.forEach(function(s){ if(perSubject[s.id]===itemsPerSubject) n++; });
-  return n;
-}
-
-function computeStreak(){
-  var logs = state.questionLogs;
-  var d = new Date();
-  var key = fmtDateKey(d);
-  if(!(logs[key] && logs[key].count>0)){
-    d.setDate(d.getDate()-1);
-  }
-  var streak=0;
-  while(true){
-    key = fmtDateKey(d);
-    if(logs[key] && logs[key].count>0){ streak++; d.setDate(d.getDate()-1); }
-    else break;
-  }
-  return streak;
-}
-
-function totalQuestions(){
-  var sum=0;
-  Object.keys(state.questionLogs).forEach(function(k){ sum += (state.questionLogs[k].count||0); });
-  return sum;
-}
-function thisMonthQuestions(){
-  var now=new Date();
-  var sum=0;
-  Object.keys(state.questionLogs).forEach(function(k){
-    var d = parseDateKey(k);
-    if(d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth()) sum += (state.questionLogs[k].count||0);
-  });
-  return sum;
-}
-function daysPracticedBySubject(){
-  // We only know the day's total, not how it split across subjects, so the only
-  // honest per-subject figure is how many days each subject was logged on.
-  var counts={};
-  SUBJECTS.forEach(function(s){ counts[s.id]=0; });
-  Object.keys(state.questionLogs).forEach(function(k){
-    var log = state.questionLogs[k];
-    if(!log || !log.count) return;
-    var subs = log.subjects || [];
-    subs.forEach(function(sid){
-      if(counts[sid]===undefined) counts[sid]=0;
-      counts[sid] += 1;
-    });
-  });
-  var arr = Object.keys(counts).map(function(sid){ return {id:sid, name:subjectName(sid), days:counts[sid]}; });
-  arr.sort(function(a,b){ return b.days-a.days; });
-  return arr.filter(function(a){ return a.days>0; });
-}
-
-function levelForCount(c){
-  if(!c || c<=0) return 0;
-  if(c<20) return 1;
-  if(c<50) return 2;
-  return 3;
-}
-
-/* ======================= HEATMAP ======================= */
-
-function renderHeatmap(weeks){
-  var days = weeks*7;
-  var today = new Date();
-  today.setHours(0,0,0,0);
-  // Align end of grid to the coming Saturday so columns read as full weeks.
-  var endDow = today.getDay(); // 0=Sun..6=Sat
-  var end = new Date(today);
-  end.setDate(end.getDate() + (6-endDow));
-  var start = new Date(end);
-  start.setDate(start.getDate() - (days-1));
-
-  var cells = [];
-  var cursor = new Date(start);
-  for(var i=0;i<days;i++){
-    var key = fmtDateKey(cursor);
-    var isFuture = cursor.getTime() > today.getTime();
-    var log = state.questionLogs[key];
-    var count = log ? (log.count||0) : 0;
-    cells.push({key:key, count:count, future:isFuture});
-    cursor.setDate(cursor.getDate()+1);
-  }
-
-  var html = '<div class="heatmap-wrap"><div class="heatmap-grid">';
-  cells.forEach(function(c){
-    if(c.future){
-      html += '<div class="hm-cell future"></div>';
-    } else {
-      var lvl = levelForCount(c.count);
-      html += '<div class="hm-cell'+(lvl?' lvl'+lvl:'')+'" data-date="'+c.key+'" title="'+c.key+'"></div>';
-    }
-  });
-  html += '</div></div>';
-  html += '<div class="heatmap-legend"><span>Less</span>'+
-    '<div class="hm-cell"></div><div class="hm-cell lvl1"></div><div class="hm-cell lvl2"></div><div class="hm-cell lvl3"></div>'+
-    '<span>More</span></div>';
-  return html;
-}
-
-/* ======================= VIEW: HOME ======================= */
-
-function renderHome(){
-  var p1 = countPhase1(), p2 = countPhase2(), p3 = countPhase3();
-  var p1pct = pct(p1.done,p1.total), p2pct = pct(p2.done,p2.total), p3pct = pct(p3.done,p3.total);
-  var p1complete = completedSubjectCount(p1.perSubject,3);
-  var p2complete = completedSubjectCount(p2.perSubject,4);
-  var p3complete = completedSubjectCount(p3.perSubject,2);
-  var streak = computeStreak();
-  var total = totalQuestions();
-
-  function phaseCard(name,desc,p,doneCount,total_,completeSubj){
-    return '<div class="card phase-card">'+
-      '<div class="phase-top">'+
-        '<div><div class="phase-name">'+name+'</div><div class="phase-desc">'+desc+'</div></div>'+
-        '<div class="phase-pct">'+p+'%</div>'+
-      '</div>'+
-      '<div class="bar-track"><div class="bar-fill" style="width:'+p+'%"></div></div>'+
-      '<div class="phase-meta"><span>'+doneCount+' / '+total_+' items</span><span>'+completeSubj+' / 12 subjects complete</span></div>'+
-    '</div>';
-  }
-
-  var html = '';
-  html += '<h2 class="section-title">Preparation phases</h2>';
-  html += phaseCard("Phase 1","Syllabus completion", p1pct, p1.done, p1.total, p1complete);
-  html += phaseCard("Phase 2","First revision", p2pct, p2.done, p2.total, p2complete);
-  html += phaseCard("Phase 3","Continuous revision", p3pct, p3.done, p3.total, p3complete);
-
-  html += '<h2 class="section-title">Question practice</h2>';
-  html += '<div class="stat-row">'+
-    '<div class="stat-box"><div class="num">~'+total+'</div><div class="label">Total questions tracked</div></div>'+
-    '<div class="stat-box"><div class="num">'+(streak>0 ? "🔥 "+streak : "—")+'</div><div class="label">'+(streak>0 ? "day streak" : "No active streak")+'</div></div>'+
-  '</div>';
-
-  html += '<div class="card" style="margin-top:10px;">'+
-    '<div class="phase-desc" style="margin-bottom:10px;">Last 7 weeks</div>'+
-    renderHeatmap(7)+
-  '</div>';
-
-  document.getElementById("main").innerHTML = html;
-}
-
-/* ======================= VIEW: PHASES ======================= */
-
-var currentPhaseTab = 1;
-
-function renderPhases(){
-  var main = document.getElementById("main");
-  var counts = currentPhaseTab===1 ? countPhase1() : currentPhaseTab===2 ? countPhase2() : countPhase3();
-  var overallPct = pct(counts.done, counts.total);
-  var fields = currentPhaseTab===1 ? PHASE1_FIELDS : currentPhaseTab===2 ? PHASE2_FIELDS : PHASE3_FIELDS;
-  var phaseTitle = currentPhaseTab===1 ? "Syllabus completion" : currentPhaseTab===2 ? "First revision" : "Continuous revision";
-
-  var html = '<div class="tabbar">'+
-    [1,2,3].map(function(n){ return '<button data-phase-tab="'+n+'" class="'+(n===currentPhaseTab?'active':'')+'">Phase '+n+'</button>'; }).join('')+
-    '</div>';
-
-  html += '<div class="card phase-card" style="margin-bottom:16px;">'+
-    '<div class="phase-top"><div><div class="phase-name">Phase '+currentPhaseTab+'</div><div class="phase-desc">'+phaseTitle+'</div></div><div class="phase-pct">'+overallPct+'%</div></div>'+
-    '<div class="bar-track"><div class="bar-fill" style="width:'+overallPct+'%"></div></div>'+
-  '</div>';
-
-  SUBJECTS.forEach(function(s){
-    var itemState = currentPhaseTab===1 ? state.phase1[s.id] : currentPhaseTab===2 ? state.phase2[s.id] : state.phase3.subjects[s.id];
-    var c = counts.perSubject[s.id];
-    var status = subjectStatus(c, fields.length);
-    html += '<div class="card subject-card">'+
-      '<div class="subject-head"><span class="name">'+s.name+'</span><span class="status-pill '+
-        (status==="complete"?"complete":status==="progress"?"progress":"notstarted")+'">'+statusLabel(status)+'</span></div>'+
-      '<div class="check-grid">';
-    fields.forEach(function(f){
-      var checked = !!itemState[f[0]];
-      html += '<label class="check-row'+(checked?' checked':'')+'">'+
-        '<input type="checkbox" data-phase="'+currentPhaseTab+'" data-subject="'+s.id+'" data-field="'+f[0]+'" '+(checked?'checked':'')+'>'+
-        '<span>'+f[1]+'</span></label>';
-    });
-    html += '</div></div>';
-  });
-
-  if(currentPhaseTab===3){
-    html += '<h2 class="section-title">Overall activities</h2>';
-    html += '<div class="card subject-card"><div class="check-grid">';
-    PHASE3_GLOBAL_FIELDS.forEach(function(f){
-      var checked = !!state.phase3.global[f[0]];
-      html += '<label class="check-row'+(checked?' checked':'')+'">'+
-        '<input type="checkbox" data-phase="3g" data-field="'+f[0]+'" '+(checked?'checked':'')+'>'+
-        '<span>'+f[1]+'</span></label>';
-    });
-    html += '</div></div>';
-  }
-
-  main.innerHTML = html;
-}
-
-/* ======================= VIEW: QUESTIONS ======================= */
-
-function renderQuestions(){
-  var total = totalQuestions();
-  var month = thisMonthQuestions();
-  var bySubject = daysPracticedBySubject();
-
-  var html = '<button class="add-btn" id="add-entry-btn">+ Add today\u2019s questions</button>';
-
-  html += '<div class="card">'+
-    '<div class="phase-desc" style="margin-bottom:10px;">Last 18 weeks &middot; tap a day for details</div>'+
-    renderHeatmap(18)+
-  '</div>';
-
-  html += '<h2 class="section-title">Statistics</h2>';
-  html += '<div class="stat-row">'+
-    '<div class="stat-box"><div class="num">~'+total+'</div><div class="label">Total tracked</div></div>'+
-    '<div class="stat-box"><div class="num">~'+month+'</div><div class="label">This month</div></div>'+
-  '</div>';
-
-  html += '<div class="phase-desc" style="margin:14px 0 6px;">Days practiced by subject</div>';
-  html += '<div class="card">';
-  if(bySubject.length===0){
-    html += '<div class="empty-note">No question logs yet. Add today\u2019s count above to get started.</div>';
-  } else {
-    bySubject.forEach(function(s){
-      html += '<div class="subjectwise-row"><span>'+s.name+'</span><span class="val">'+s.days+' day'+(s.days===1?'':'s')+'</span></div>';
-    });
-  }
-  html += '</div>';
-
-  document.getElementById("main").innerHTML = html;
-}
-
-/* ---- Add/Edit entry modal ---- */
-
-function openEntryModal(existingKey){
-  var log = existingKey ? state.questionLogs[existingKey] : null;
-  var dateVal = existingKey || todayKey();
-  var countVal = log ? log.count : "";
-  var selected = log ? (log.subjects||[]).slice() : [];
-  var isEditing = !!log;
-
-  var chipsHtml = SUBJECTS.map(function(s){
-    var sel = selected.indexOf(s.id)!==-1;
-    return '<div class="chip'+(sel?' selected':'')+'" data-chip="'+s.id+'">'+s.name+'</div>';
-  }).join('');
-
-  var html = '<h3>'+(isEditing ? 'Edit entry' : 'Add questions')+'</h3>'+
-    '<div class="field"><label>Date</label><input type="date" id="entry-date" value="'+dateVal+'" max="'+todayKey()+'"></div>'+
-    '<div class="field"><label>Approximate questions solved</label><input type="number" id="entry-count" min="0" step="1" inputmode="numeric" placeholder="e.g. 50" value="'+countVal+'"></div>'+
-    '<div class="helper-text">A rough estimate is fine \u2014 exact counting isn\u2019t needed.</div>'+
-    '<div class="field"><label>Subjects</label><div class="chip-grid">'+chipsHtml+'</div></div>'+
-    '<div class="modal-actions">'+
-      (isEditing ? '<button class="btn danger" id="entry-delete">Delete</button>' : '')+
-      '<button class="btn ghost" id="entry-cancel">Cancel</button>'+
-      '<button class="btn primary" id="entry-save">Save</button>'+
-    '</div>';
-
-  openModal(html);
-
-  var selectedSet = {};
-  selected.forEach(function(id){ selectedSet[id]=true; });
-
-  document.getElementById("modal-sheet").addEventListener("click", function(e){
-    var chip = e.target.closest("[data-chip]");
-    if(chip){
-      var id = chip.getAttribute("data-chip");
-      if(selectedSet[id]){ delete selectedSet[id]; chip.classList.remove("selected"); }
-      else { selectedSet[id]=true; chip.classList.add("selected"); }
-      return;
-    }
-    if(e.target.id==="entry-cancel"){ closeModal(); return; }
-    if(e.target.id==="entry-delete"){
-      delete state.questionLogs[existingKey];
-      saveState();
-      closeModal();
-      renderQuestions();
-      return;
-    }
-    if(e.target.id==="entry-save"){
-      var dateInput = document.getElementById("entry-date").value || todayKey();
-      var countInput = parseInt(document.getElementById("entry-count").value, 10);
-      if(isNaN(countInput) || countInput<0) countInput = 0;
-      var subjects = Object.keys(selectedSet);
-      if(existingKey && existingKey!==dateInput) delete state.questionLogs[existingKey];
-      state.questionLogs[dateInput] = {count:countInput, subjects:subjects};
-      saveState();
-      closeModal();
-      renderQuestions();
-      return;
-    }
-  });
-}
-
-function openDayDetail(key){
-  var log = state.questionLogs[key];
-  var d = parseDateKey(key);
-  var subs = (log && log.subjects) ? log.subjects.map(subjectName).join(", ") : "\u2014";
-  var html = '<h3>'+fmtDateLong(d)+'</h3>';
-  if(!log){
-    html += '<div class="empty-note">No entry for this day.</div>'+
-      '<div class="modal-actions"><button class="btn ghost" id="dd-close">Close</button>'+
-      '<button class="btn primary" id="dd-add">Add entry</button></div>';
-  } else {
-    html += '<div class="detail-row"><span class="k">Approximate questions</span><span class="approx">~'+log.count+'</span></div>'+
-      '<div class="detail-row"><span class="k">Subjects</span><span>'+subs+'</span></div>'+
-      '<div class="modal-actions"><button class="btn ghost" id="dd-close">Close</button>'+
-      '<button class="btn primary" id="dd-edit">Edit</button></div>';
-  }
-  openModal(html);
-  document.getElementById("modal-sheet").addEventListener("click", function(e){
-    if(e.target.id==="dd-close") closeModal();
-    if(e.target.id==="dd-edit"){ closeModal(); openEntryModal(key); }
-    if(e.target.id==="dd-add"){ closeModal(); openEntryModal(key); }
-  });
-}
-
-/* ======================= VIEW: SETTINGS ======================= */
-
-function renderSettings(){
-  var html = '<h2 class="section-title">Backup</h2>'+
-    '<div class="card">'+
-      '<div class="settings-desc">Your data lives only in this browser. Export a backup occasionally so you don\u2019t lose it if site data is cleared.</div>'+
-      '<button class="btn primary" id="export-btn" style="width:100%; margin-bottom:10px;">Export data</button>'+
-      '<label class="btn ghost" style="width:100%; display:block; text-align:center; box-sizing:border-box;">Import data'+
-        '<input type="file" id="import-input" accept="application/json" style="display:none;">'+
-      '</label>'+
-    '</div>'+
-    '<h2 class="section-title">Reset</h2>'+
-    '<div class="card">'+
-      '<div class="settings-desc">Clears all phase checklists and question logs on this device. This cannot be undone unless you have an exported backup.</div>'+
-      '<button class="btn danger" id="reset-btn" style="width:100%;">Reset all data</button>'+
-    '</div>';
-  document.getElementById("main").innerHTML = html;
-
-  document.getElementById("export-btn").addEventListener("click", function(){
-    var blob = new Blob([JSON.stringify(state,null,2)], {type:"application/json"});
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = "gate-2027-backup.json";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  });
-
-  document.getElementById("import-input").addEventListener("change", function(e){
-    var file = e.target.files[0];
-    if(!file) return;
-    var reader = new FileReader();
-    reader.onload = function(evt){
-      try{
-        var parsed = JSON.parse(evt.target.result);
-        var def = defaultState();
-        state = fillMissing(parsed, def);
-        saveState();
-        openModal('<h3>Import complete</h3><div class="empty-note">Your backup has been restored.</div>'+
-          '<div class="modal-actions"><button class="btn primary" id="import-ok" style="flex:1;">OK</button></div>');
-        document.getElementById("modal-sheet").addEventListener("click", function(ev){
-          if(ev.target.id==="import-ok"){ closeModal(); renderSettings(); }
-        });
-      }catch(err){
-        openModal('<h3>Import failed</h3><div class="empty-note">That file doesn\u2019t look like a valid backup.</div>'+
-          '<div class="modal-actions"><button class="btn primary" id="import-fail-ok" style="flex:1;">OK</button></div>');
-        document.getElementById("modal-sheet").addEventListener("click", function(ev){
-          if(ev.target.id==="import-fail-ok") closeModal();
-        });
-      }
-    };
-    reader.readAsText(file);
-    e.target.value = "";
-  });
-
-  document.getElementById("reset-btn").addEventListener("click", function(){
-    openModal('<h3>Reset all data?</h3>'+
-      '<div class="empty-note">This clears every checklist and question log on this device. Export a backup first if you might want this data later.</div>'+
-      '<div class="modal-actions"><button class="btn ghost" id="reset-cancel">Cancel</button>'+
-      '<button class="btn danger" id="reset-confirm">Reset</button></div>');
-    document.getElementById("modal-sheet").addEventListener("click", function(ev){
-      if(ev.target.id==="reset-cancel") closeModal();
-      if(ev.target.id==="reset-confirm"){
-        state = defaultState();
-        saveState();
-        closeModal();
-        renderSettings();
-      }
-    });
-  });
-}
-
-/* ======================= MODAL ======================= */
-
-function openModal(innerHtml){
-  document.getElementById("modal-sheet").innerHTML = innerHtml;
-  document.getElementById("modal-root").classList.add("open");
-}
-function closeModal(){
-  document.getElementById("modal-root").classList.remove("open");
-  document.getElementById("modal-sheet").innerHTML = "";
-}
-
-/* ======================= NAVIGATION ======================= */
-
-var currentView = "home";
-var subtitles = {home:"Preparation overview", phases:"Checklists by phase", questions:"Question log & heatmap", settings:"Backup & reset"};
-
-function renderCurrentView(){
-  document.getElementById("topbar-sub").textContent = subtitles[currentView];
-  Array.prototype.forEach.call(document.querySelectorAll("#bottomnav button"), function(btn){
-    btn.classList.toggle("active", btn.getAttribute("data-view")===currentView);
-  });
-  if(currentView==="home") renderHome();
-  else if(currentView==="phases") renderPhases();
-  else if(currentView==="questions") renderQuestions();
-  else if(currentView==="settings") renderSettings();
-}
-
-function goTo(view){
-  currentView = view;
-  renderCurrentView();
-  window.scrollTo(0,0);
-}
-
-/* ======================= EVENT WIRING ======================= */
-
-document.getElementById("bottomnav").addEventListener("click", function(e){
-  var btn = e.target.closest("[data-view]");
-  if(btn) goTo(btn.getAttribute("data-view"));
-});
-
-document.getElementById("modal-overlay").addEventListener("click", closeModal);
-
-document.getElementById("main").addEventListener("change", function(e){
-  var input = e.target;
-  if(input.matches('input[type=checkbox][data-field]')){
-    var phase = input.getAttribute("data-phase");
-    var field = input.getAttribute("data-field");
-    if(phase==="1"){
-      var subj = input.getAttribute("data-subject");
-      state.phase1[subj][field] = input.checked;
-    } else if(phase==="2"){
-      var subj2 = input.getAttribute("data-subject");
-      state.phase2[subj2][field] = input.checked;
-    } else if(phase==="3"){
-      var subj3 = input.getAttribute("data-subject");
-      state.phase3.subjects[subj3][field] = input.checked;
-    } else if(phase==="3g"){
-      state.phase3.global[field] = input.checked;
-    }
-    saveState();
-    renderCurrentView();
-  }
-});
-
-document.getElementById("main").addEventListener("click", function(e){
-  var tabBtn = e.target.closest("[data-phase-tab]");
-  if(tabBtn){
-    currentPhaseTab = parseInt(tabBtn.getAttribute("data-phase-tab"),10);
-    renderPhases();
-    return;
-  }
-  if(e.target.id==="add-entry-btn"){
-    openEntryModal(null);
-    return;
-  }
-  var cell = e.target.closest(".hm-cell[data-date]");
-  if(cell){
-    openDayDetail(cell.getAttribute("data-date"));
-    return;
-  }
-});
-
-/* ======================= INIT ======================= */
-
-state = loadState();
-renderCurrentView();
-
+var SUBJECTS=[
+{id:"engineering-mathematics",name:"Engineering Mathematics"},{id:"discrete-mathematics",name:"Discrete Mathematics"},{id:"digital-logic",name:"Digital Logic"},{id:"coa",name:"Computer Organization & Architecture"},{id:"programming-ds",name:"Programming & Data Structures"},{id:"algorithms",name:"Algorithms"},{id:"toc",name:"Theory of Computation"},{id:"compiler-design",name:"Compiler Design"},{id:"os",name:"Operating Systems"},{id:"dbms",name:"Databases / DBMS"},{id:"cn",name:"Computer Networks"},{id:"aptitude",name:"General Aptitude"}];
+var FIELDS=[["lectures","Lectures"],["pyqs","PYQs"],["quizzes","Quizzes"]];
+var KEY="gate2027tracker.v1";
+var CATEGORIES=["Conceptual clarity","Topic not studied","Silly mistake","Calculation error","Question interpretation","Time management","Wrong approach / guesswork","Other"];
+var state;
+function defaults(){var p={};SUBJECTS.forEach(function(x){p[x.id]={lectures:false,pyqs:false,quizzes:false};});return {version:2,phase1:p,phase2:{},phase3:{},questionLogs:{},mockTests:[],tasks:[]};}
+function merge(o,d){if(!o||typeof o!=="object")o=Array.isArray(d)?[]:{};Object.keys(d).forEach(function(k){if(d[k]&&typeof d[k]==="object"&&!Array.isArray(d[k]))o[k]=merge(o[k],d[k]);else if(o[k]===undefined)o[k]=d[k];});return o;}
+function load(){var x;try{x=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}if(!x)return defaults();return merge(x,defaults());}
+function save(){state.version=2;try{localStorage.setItem(KEY,JSON.stringify(state));toast("Saved");}catch(e){toast("Could not save: browser storage may be full.");}}
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function $(id){return document.getElementById(id);}
+function today(){return dateKey(new Date());}
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function dateLabel(k){if(!k)return "—";var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});}
+function n(v){var x=Number(v);return Number.isFinite(x)?x:0;}
+function totalQuestions(){return Object.keys(state.questionLogs||{}).reduce(function(a,k){return a+n(state.questionLogs[k].count);},0);}
+function phaseStats(){var done=0,total=SUBJECTS.length*FIELDS.length,per={};SUBJECTS.forEach(function(s){var c=0;FIELDS.forEach(function(f){if(state.phase1[s.id]&&state.phase1[s.id][f[0]]){done++;c++;}});per[s.id]=c;});return {done:done,total:total,per:per,pct:Math.round(done/total*100)};}
+function tests(){return (state.mockTests||[]).slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"")||(b.created||0)-(a.created||0);});}
+function avgScore(){var a=tests().filter(function(t){return t.score!==""&&t.score!=null;});return a.length?a.reduce(function(s,t){return s+n(t.score);},0)/a.length:0;}
+function streak(){var d=new Date(),logs=state.questionLogs||{};if(!(logs[dateKey(d)]&&n(logs[dateKey(d)].count)>0))d.setDate(d.getDate()-1);var c=0;while(logs[dateKey(d)]&&n(logs[dateKey(d)].count)>0){c++;d.setDate(d.getDate()-1);}return c;}
+function pendingTasks(){return (state.tasks||[]).filter(function(t){return !t.recurring&&!t.done;});}
+function recurringDone(t,k){return (t.completedDates||[]).indexOf(k)>=0;}
+function openModal(content){$("modal-sheet").innerHTML=content;$("modal-root").classList.add("open");}
+function closeModal(){$("modal-root").classList.remove("open");$("modal-sheet").innerHTML="";}
+var toastTimer;
+function toast(msg){var el=$("toast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show");},1800);}
+var current="dashboard", selectedTest=null;
+function nav(){document.querySelectorAll("#bottomnav button").forEach(function(b){b.classList.toggle("active",b.dataset.view===current);});}
+function go(v){current=v;render();window.scrollTo(0,0);}
+function heatmap(weeks){var days=weeks*7,t=new Date();t.setHours(0,0,0,0);var end=new Date(t);end.setDate(end.getDate()+(6-end.getDay()));var start=new Date(end);start.setDate(start.getDate()-days+1);var out='<div class="heatmap-grid">';for(var i=0;i<days;i++){var d=new Date(start);d.setDate(start.getDate()+i);var k=dateKey(d),future=d>t,log=state.questionLogs[k],c=log?n(log.count):0,l=c===0?0:c<10?1:c<25?2:c<50?3:4;out+='<button class="hm-cell lvl'+l+(future?" future":"")+'" '+(!future?'data-day="'+k+'" title="'+esc(dateLabel(k)+": "+c+" questions")+'"':" disabled")+' aria-label="'+esc(k+" "+c+" questions")+'"></button>';}return out+'</div><div class="heatmap-legend"><span>0</span><i class="hm-cell lvl0"></i><i class="hm-cell lvl1"></i><i class="hm-cell lvl2"></i><i class="hm-cell lvl3"></i><i class="hm-cell lvl4"></i><span>50+</span></div>';}
+function dashboard(){var ps=phaseStats(),ts=tests(),latest=ts.slice(0,3),tasks=pendingTasks().length;var h='<div class="welcome"><div><div class="eyebrow">GATE 2027 · CSE</div><h2>Your preparation, at a glance.</h2><p>Track the work. Learn from every mock. Keep moving.</p></div><span class="live-dot">● Active prep</span></div>';
+h+='<div class="stats-grid"><div class="stat-card"><span>Syllabus completed</span><strong>'+ps.pct+'%</strong><small>'+ps.done+' of '+ps.total+' checklist items</small></div><div class="stat-card"><span>Questions solved</span><strong>'+totalQuestions().toLocaleString()+'</strong><small>'+streak()+' day current streak</small></div><div class="stat-card"><span>Mock tests</span><strong>'+ts.length+'</strong><small>'+(ts.length?avgScore().toFixed(1)+" average marks":"No tests recorded yet")+'</small></div><div class="stat-card"><span>Pending tasks</span><strong>'+tasks+'</strong><small>Study queue and deadlines</small></div></div>';
+h+='<div class="section-head"><div><div class="eyebrow">ACTIVITY</div><h3>Question practice</h3></div><button class="text-btn" data-go="questions">View tracker ↗</button></div><div class="panel"><div class="panel-top"><strong>Last 18 weeks</strong><span class="muted">'+totalQuestions().toLocaleString()+' total questions</span></div>'+heatmap(18)+'</div>';
+h+='<div class="section-head"><div><div class="eyebrow">RECENT RESULTS</div><h3>Mock tests</h3></div><button class="text-btn" data-go="mocks">View all ↗</button></div>';
+if(!latest.length)h+='<div class="panel empty">Your mock test history will appear here. Add your first test when ready.</div>';else latest.forEach(function(t){h+=testCard(t,true);});
+h+='<div class="section-head"><div><div class="eyebrow">NEXT UP</div><h3>Study queue</h3></div><button class="text-btn" data-go="tasks">Manage tasks ↗</button></div>'+taskPreview();
+return h;}
+function testCard(t,compact){return '<button class="test-card" data-test="'+esc(t.id)+'"><div class="test-card-main"><div class="test-title">'+esc(t.name)+'</div><div class="muted small">'+esc(dateLabel(t.date))+' · '+esc(t.platform||"Platform not specified")+'</div></div><div class="test-score"><strong>'+esc(t.score===""?"—":t.score)+'</strong><span>marks</span></div><span class="chevron">›</span></button>';}
+function syllabus(){var ps=phaseStats(),h='<div class="page-heading"><div class="eyebrow">PREPARATION</div><h2>Syllabus completion</h2><p>Your original Phase 1 checklist, retained as a standalone tracker.</p></div><div class="panel progress-panel"><div class="progress-line"><strong>'+ps.pct+'%</strong><span>'+ps.done+' / '+ps.total+' completed</span></div><div class="progress-track"><i style="width:'+ps.pct+'%"></i></div></div>';
+SUBJECTS.forEach(function(s){var item=state.phase1[s.id]||{};var c=ps.per[s.id],status=c===3?"Complete":c?"In progress":"Not started";h+='<div class="panel subject-panel"><div class="subject-head"><strong>'+esc(s.name)+'</strong><span class="status '+(c===3?"done":c?"doing":"")+'">'+status+'</span></div><div class="check-grid">';FIELDS.forEach(function(f){var checked=!!item[f[0]];h+='<label class="check-item '+(checked?"checked":"")+'"><input type="checkbox" data-syllabus="'+s.id+'" data-field="'+f[0]+'" '+(checked?"checked":"")+'><span>'+f[1]+'</span></label>';});h+='</div></div>';});return h;}
+function questions(){var month=Object.keys(state.questionLogs).filter(function(k){return k.slice(0,7)===today().slice(0,7);}).reduce(function(a,k){return a+n(state.questionLogs[k].count);},0);var h='<div class="page-heading"><div class="eyebrow">CONSISTENCY</div><h2>Daily question tracker</h2><p>Every day counts. Keep your practice streak alive.</p></div><div class="stats-grid three"><div class="stat-card"><span>All-time</span><strong>'+totalQuestions().toLocaleString()+'</strong><small>questions solved</small></div><div class="stat-card"><span>This month</span><strong>'+month+'</strong><small>questions solved</small></div><div class="stat-card"><span>Current streak</span><strong>'+streak()+'</strong><small>consecutive days</small></div></div><div class="panel"><div class="panel-top"><strong>Activity · last 18 weeks</strong><button class="btn small-btn" data-action="add-day">+ Log day</button></div>'+heatmap(18)+'</div><div class="section-head"><div><div class="eyebrow">HISTORY</div><h3>Recent activity</h3></div></div>';
+var logs=Object.keys(state.questionLogs).sort().reverse().slice(0,20);if(!logs.length)h+='<div class="panel empty">No activity logged yet. Add the number of questions you solved each day.</div>';logs.forEach(function(k){var x=state.questionLogs[k];h+='<button class="activity-row" data-day="'+k+'"><span><strong>'+dateLabel(k)+'</strong><small>'+esc((x.subjects||[]).map(subjectName).join(", ")||"Subjects not specified")+'</small></span><b>'+n(x.count)+' <small>questions</small></b><span class="chevron">›</span></button>';});return h;}
+function subjectName(id){for(var i=0;i<SUBJECTS.length;i++)if(SUBJECTS[i].id===id)return SUBJECTS[i].name;return id;}
+function dayModal(key){var x=state.questionLogs[key]||{count:"",subjects:[]};var chips=SUBJECTS.map(function(s){return '<label class="chip"><input type="checkbox" name="day-sub" value="'+s.id+'" '+(x.subjects.indexOf(s.id)>=0?"checked":"")+'>'+esc(s.name)+'</label>';}).join("");openModal('<div class="modal-head"><div><div class="eyebrow">QUESTION ACTIVITY</div><h3>'+(x.count!==""?"Edit activity":"Log questions")+'</h3></div><button class="icon-btn" data-action="close">×</button></div><form id="day-form"><div class="field"><label>Date</label><input type="date" name="date" max="'+today()+'" required value="'+key+'"></div><div class="field"><label>Questions solved</label><input type="number" name="count" min="0" step="1" required value="'+x.count+'" placeholder="e.g. 35"></div><div class="field"><label>Subjects (optional)</label><div class="chips">'+chips+'</div></div><div class="form-actions">'+(x.count!==""?'<button type="button" class="btn danger" data-action="delete-day" data-key="'+key+'">Delete</button>':"")+'<button class="btn primary" type="submit">Save activity</button></div></form>');}
+function mocks(){var ts=tests(),h='<div class="page-heading"><div class="eyebrow">TEST CENTRE</div><div class="heading-row"><div><h2>Mock test library</h2><p>Every test, one place. Keep the full analysis.</p></div><button class="btn primary" data-action="new-test">+ Add test</button></div></div><div class="stats-grid three"><div class="stat-card"><span>Tests</span><strong>'+ts.length+'</strong></div><div class="stat-card"><span>Average marks</span><strong>'+(ts.length?avgScore().toFixed(1):"—")+'</strong></div><div class="stat-card"><span>Best score</span><strong>'+(ts.length?Math.max.apply(null,ts.map(function(t){return n(t.score);})).toFixed(1):"—")+'</strong></div></div><div class="section-head"><div><div class="eyebrow">YOUR HISTORY</div><h3>All mock tests</h3></div><span class="muted small">Newest first</span></div>';if(!ts.length)h+='<div class="panel empty">No mock tests added yet.<br>Use “Add test” after attempting a full-length mock.</div>';ts.forEach(function(t){h+=testCard(t);});return h;}
+function testForm(t){var editing=!!t,id=t?t.id:"",q=t&&t.questions?t.questions:[];var count=t?t.questionCount:65;var h='<div class="modal-head"><div><div class="eyebrow">MOCK TEST ENTRY</div><h3>'+(editing?"Edit mock test":"Add a mock test")+'</h3></div><button class="icon-btn" data-action="close">×</button></div><form id="test-form" data-id="'+esc(id)+'"><div class="form-grid"><div class="field"><label>Test name *</label><input name="name" required placeholder="e.g. Full Length Test 01" value="'+esc(t?t.name:"")+'"></div><div class="field"><label>Platform</label><input name="platform" placeholder="e.g. MADE EASY" value="'+esc(t?t.platform:"")+'"></div><div class="field"><label>Date *</label><input type="date" name="date" required value="'+esc(t?t.date:today())+'"></div><div class="field"><label>Maximum marks</label><input type="number" name="maxMarks" step="0.01" value="'+esc(t?t.maxMarks:100)+'"></div><div class="field"><label>Marks obtained *</label><input type="number" name="score" step="0.01" required value="'+esc(t?t.score:"")+'"></div><div class="field"><label>Positive marks</label><input type="number" name="positive" step="0.01" value="'+esc(t?t.positive:"")+'"></div><div class="field"><label>Negative marks</label><input type="number" name="negative" step="0.01" value="'+esc(t?t.negative:"")+'"></div><div class="field"><label>Number of questions</label><input id="question-count" type="number" min="1" max="100" name="questionCount" value="'+esc(count)+'"></div></div><div class="field"><label>General notes (optional)</label><textarea name="notes" rows="2" placeholder="Overall observations about this test">'+esc(t?t.notes:"")+'</textarea></div><div class="question-editor-head"><div><div class="eyebrow">QUESTION-WISE ANALYSIS</div><strong>Enter details where useful</strong><p class="muted small">All question rows are optional. Average time is the platform benchmark in minutes.</p></div><span class="muted small">Up to 100</span></div><div class="table-scroll"><table class="question-table"><thead><tr><th>Q</th><th>Subject / topic</th><th>Time<br>(min)</th><th>Avg<br>(min)</th><th>Result</th><th>Reason / category</th><th>Remarks</th></tr></thead><tbody id="question-rows">';
+for(var i=0;i<count;i++){var a=q[i]||{};h+=questionRow(i+1,a);}h+='</tbody></table></div><div class="form-actions">'+(editing?'<button type="button" class="btn danger" data-action="delete-test" data-id="'+esc(id)+'">Delete test</button>':"")+'<button type="submit" class="btn primary">Save test analysis</button></div></form>';
+openModal(h);}
+function questionRow(i,a){var subopts='<option value="">Subject</option>'+SUBJECTS.map(function(s){return '<option value="'+s.id+'" '+(a.subject===s.id?"selected":"")+'>'+esc(s.name)+'</option>';}).join("");var cats='<option value="">No category</option>'+CATEGORIES.map(function(c){return '<option '+(a.category===c?"selected":"")+'>'+esc(c)+'</option>';}).join("");return '<tr><td class="qnum">'+i+'</td><td><select class="qsubject" data-q="subject">'+subopts+'</select><input class="qtopic" data-q="topic" placeholder="Topic" value="'+esc(a.topic||"")+'"></td><td><input type="number" min="0" step=".1" data-q="time" value="'+esc(a.time||"")+'" placeholder="—"></td><td><input type="number" min="0" step=".1" data-q="benchmark" value="'+esc(a.benchmark||"")+'" placeholder="—"></td><td><select data-q="result"><option value="">—</option><option '+(a.result==="Correct"?"selected":"")+'>Correct</option><option '+(a.result==="Incorrect"?"selected":"")+'>Incorrect</option><option '+(a.result==="Unattempted"?"selected":"")+'>Unattempted</option></select></td><td><select data-q="category">'+cats+'</select></td><td><input data-q="remarks" value="'+esc(a.remarks||"")+'" placeholder="Optional note"></td></tr>';}
+function saveTestForm(form){var fd=new FormData(form),id=form.dataset.id||("test-"+Date.now()+"-"+Math.random().toString(36).slice(2,7));var rows=Array.from(form.querySelectorAll("#question-rows tr"));var questions=rows.map(function(tr){var o={};tr.querySelectorAll("[data-q]").forEach(function(el){o[el.dataset.q]=el.value;});return o;});var old=state.mockTests.find(function(x){return x.id===id;});var obj={id:id,name:fd.get("name").trim(),platform:fd.get("platform").trim(),date:fd.get("date"),maxMarks:fd.get("maxMarks"),score:fd.get("score"),positive:fd.get("positive"),negative:fd.get("negative"),questionCount:Math.max(1,Math.min(100,n(fd.get("questionCount"))||65)),notes:fd.get("notes").trim(),questions:questions,created:old?old.created:Date.now(),updated:Date.now()};var ix=state.mockTests.findIndex(function(x){return x.id===id;});if(ix>=0)state.mockTests[ix]=obj;else state.mockTests.push(obj);save();closeModal();go("mocks");}
+function timingClass(q){if(q.time===""||q.benchmark===""||n(q.benchmark)<=0)return "Not benchmarked";var r=n(q.time)/n(q.benchmark);return r>1.25?"Slower than average":r<.75?"Faster than average":"Around average";}
+function testDetail(id){var t=state.mockTests.find(function(x){return x.id===id;});if(!t){go("mocks");return "";}selectedTest=id;var qs=t.questions||[],valid=qs.filter(function(q){return q.result||q.time!==""||q.category||q.topic||q.remarks;});var count=function(k){return valid.filter(function(q){return q[k]===k;}).length;};var correct=valid.filter(function(q){return q.result==="Correct";}).length,wrong=valid.filter(function(q){return q.result==="Incorrect";}).length,skip=valid.filter(function(q){return q.result==="Unattempted";}).length;var fast=valid.filter(function(q){return timingClass(q)==="Faster than average";}).length,slow=valid.filter(function(q){return timingClass(q)==="Slower than average";}).length,normal=valid.filter(function(q){return timingClass(q)==="Around average";}).length;var cats={};valid.forEach(function(q){if(q.category)cats[q.category]=(cats[q.category]||0)+1;});var h='<button class="back-link" data-go="mocks">← All mock tests</button><div class="page-heading"><div class="eyebrow">'+esc(t.platform||"MOCK TEST")+' · '+esc(dateLabel(t.date))+'</div><div class="heading-row"><div><h2>'+esc(t.name)+'</h2><p>Full-length test analysis</p></div><button class="btn secondary" data-action="edit-test" data-id="'+esc(id)+'">Edit</button></div></div><div class="stats-grid three"><div class="stat-card"><span>Marks obtained</span><strong>'+esc(t.score)+'</strong><small>out of '+esc(t.maxMarks||100)+'</small></div><div class="stat-card"><span>Positive marks</span><strong>'+esc(t.positive||"—")+'</strong></div><div class="stat-card"><span>Negative marks</span><strong>'+esc(t.negative||"—")+'</strong></div></div><div class="section-head"><div><div class="eyebrow">QUESTION OUTCOME</div><h3>Attempt summary</h3></div><span class="muted small">'+valid.length+' questions with data</span></div><div class="stats-grid three"><div class="stat-card"><span>Correct</span><strong class="green">'+correct+'</strong></div><div class="stat-card"><span>Incorrect</span><strong class="red">'+wrong+'</strong></div><div class="stat-card"><span>Unattempted</span><strong>'+skip+'</strong></div></div><div class="section-head"><div><div class="eyebrow">TIME MANAGEMENT</div><h3>Time performance</h3></div></div><div class="panel"><div class="metric-row"><span>Faster than average</span><b class="green">'+fast+'</b></div><div class="metric-row"><span>Around average</span><b>'+normal+'</b></div><div class="metric-row"><span>Slower than average</span><b class="red">'+slow+'</b></div><p class="muted small">Timing is classified only when both time spent and a platform average benchmark are entered. Faster = under 75% of benchmark; slower = over 125%.</p></div><div class="section-head"><div><div class="eyebrow">MISTAKE CATEGORIES</div><h3>Analysis summary</h3></div></div><div class="panel">'+(Object.keys(cats).length?Object.keys(cats).map(function(c){return '<div class="metric-row"><span>'+esc(c)+'</span><b>'+cats[c]+'</b></div>';}).join(""):'<div class="empty">No mistake categories recorded.</div>')+'</div><div class="section-head"><div><div class="eyebrow">QUESTION RECORDS</div><h3>All questions</h3></div><button class="text-btn" data-action="edit-test" data-id="'+esc(id)+'">Edit analysis</button></div><div class="table-scroll"><table class="detail-table"><thead><tr><th>Q</th><th>Subject / topic</th><th>Time</th><th>Benchmark</th><th>Result</th><th>Reason</th><th>Study</th></tr></thead><tbody>';
+qs.forEach(function(q,i){h+='<tr><td>'+(i+1)+'</td><td>'+esc(q.subject?subjectName(q.subject):"—")+'<small>'+esc(q.topic||"")+'</small></td><td>'+esc(q.time||"—")+'</td><td>'+esc(q.benchmark||"—")+'</td><td>'+esc(q.result||"—")+'</td><td>'+esc(q.category||"—")+(q.remarks?'<small>'+esc(q.remarks)+'</small>':"")+'</td><td><button class="text-btn" data-action="queue-question" data-id="'+esc(id)+'" data-index="'+i+'">+ Queue</button></td></tr>';});h+='</tbody></table></div>';if(t.notes)h+='<div class="section-head"><h3>Test notes</h3></div><div class="panel">'+esc(t.notes)+'</div>';return h;}
+function analytics(){var ts=tests(),h='<div class="page-heading"><div class="eyebrow">YOUR PERFORMANCE</div><h2>Performance analytics</h2><p>A calm overview of your mock-test history, without ranking or pressure.</p></div>';if(!ts.length)return h+'<div class="panel empty">Your analytics will appear after you add mock tests.</div>';var allq=ts.reduce(function(a,t){return a+(t.questions||[]).filter(function(q){return q.result||q.time!==""||q.category;}).length;},0);var cat={},fast=0,slow=0,correct=0,wrong=0,skip=0;ts.forEach(function(t){(t.questions||[]).forEach(function(q){if(q.category)cat[q.category]=(cat[q.category]||0)+1;var tc=timingClass(q);if(tc==="Faster than average")fast++;if(tc==="Slower than average")slow++;if(q.result==="Correct")correct++;if(q.result==="Incorrect")wrong++;if(q.result==="Unattempted")skip++;});});h+='<div class="stats-grid three"><div class="stat-card"><span>Tests recorded</span><strong>'+ts.length+'</strong></div><div class="stat-card"><span>Average marks</span><strong>'+avgScore().toFixed(1)+'</strong></div><div class="stat-card"><span>Questions analysed</span><strong>'+allq+'</strong></div></div><div class="section-head"><div><div class="eyebrow">QUESTION OUTCOMES</div><h3>Across all recorded tests</h3></div></div><div class="stats-grid three"><div class="stat-card"><span>Correct</span><strong class="green">'+correct+'</strong></div><div class="stat-card"><span>Incorrect</span><strong class="red">'+wrong+'</strong></div><div class="stat-card"><span>Unattempted</span><strong>'+skip+'</strong></div></div><div class="section-head"><div><div class="eyebrow">TIME MANAGEMENT</div><h3>Timing patterns</h3></div></div><div class="panel"><div class="metric-row"><span>Faster than benchmark</span><b class="green">'+fast+'</b></div><div class="metric-row"><span>Slower than benchmark</span><b class="red">'+slow+'</b></div><p class="muted small">Only questions with an entered platform average are included.</p></div><div class="section-head"><div><div class="eyebrow">REPEATED CHALLENGES</div><h3>Mistake categories</h3></div></div><div class="panel">'+(Object.keys(cat).length?Object.keys(cat).sort(function(a,b){return cat[b]-cat[a];}).map(function(c){return '<div class="metric-row"><span>'+esc(c)+'</span><b>'+cat[c]+'</b></div>';}).join(""):'<div class="empty">No categories recorded yet.</div>')+'</div><div class="section-head"><h3>Score history</h3></div><div class="panel score-history">'+ts.slice().reverse().map(function(t){var width=Math.max(0,Math.min(100,n(t.score)/Math.max(1,n(t.maxMarks)||100)*100));return '<div class="score-row"><div><strong>'+esc(t.name)+'</strong><small>'+dateLabel(t.date)+'</small></div><div class="score-bar"><i style="width:'+width+'%"></i></div><b>'+esc(t.score)+'</b></div>';}).join("")+'</div>';return h;}
+function taskPreview(){var k=today(),rec=state.tasks.filter(function(t){return t.recurring&&!recurringDone(t,k);}),up=pendingTasks().sort(function(a,b){return (a.deadline||"9999").localeCompare(b.deadline||"9999");}).slice(0,3),items=rec.concat(up).slice(0,4);if(!items.length)return '<div class="panel empty">No pending tasks. Add a task to plan your next study session.</div>';return '<div class="panel task-preview">'+items.map(function(t){return '<div class="task-line"><span>'+esc(t.title)+'</span><small>'+(t.recurring?"Daily":t.deadline?"Due "+dateLabel(t.deadline):"One-time")+'</small></div>';}).join("")+'</div>';}
+function tasks(){var k=today(),rec=state.tasks.filter(function(t){return t.recurring;}),once=state.tasks.filter(function(t){return !t.recurring&&!t.done;}).sort(function(a,b){return (a.deadline||"9999").localeCompare(b.deadline||"9999");}),done=state.tasks.filter(function(t){return !t.recurring&&t.done;}).sort(function(a,b){return (b.completedAt||"").localeCompare(a.completedAt||"");});var h='<div class="page-heading"><div class="eyebrow">PLAN & FOLLOW THROUGH</div><div class="heading-row"><div><h2>Tasks & study queue</h2><p>Capture topics to revisit and keep daily habits consistent.</p></div><button class="btn primary" data-action="new-task">+ Add task</button></div></div><div class="section-head"><div><div class="eyebrow">RECURRING</div><h3>Daily tasks</h3></div><span class="muted small">'+rec.filter(function(t){return !recurringDone(t,k);}).length+' left today</span></div><div class="panel">'+(rec.length?rec.map(function(t){var done=recurringDone(t,k);return '<div class="task-item '+(done?"is-done":"")+'"><label><input type="checkbox" data-rec="'+esc(t.id)+'" '+(done?"checked":"")+'> <span>'+esc(t.title)+'</span></label><button class="icon-btn subtle" data-action="remove-task" data-id="'+esc(t.id)+'">×</button></div>';}).join(""):'<div class="empty">No recurring tasks yet. Add habits that should reappear every day.</div>')+'</div><div class="section-head"><div><div class="eyebrow">UPCOMING</div><h3>Deadline-based tasks</h3></div><span class="muted small">'+once.length+' pending</span></div><div class="panel">'+(once.length?once.map(function(t){var overdue=t.deadline&&t.deadline<k;return '<div class="task-item"><label><input type="checkbox" data-once="'+esc(t.id)+'"> <span>'+esc(t.title)+'<small>'+(t.deadline?'Due '+dateLabel(t.deadline):"No deadline")+'</small></span></label><span class="task-due '+(overdue?"overdue":"")+'">'+(overdue?"Overdue":t.deadline?"Due":"Open")+'</span><button class="icon-btn subtle" data-action="edit-task" data-id="'+esc(t.id)+'">✎</button></div>';}).join(""):'<div class="empty">No upcoming tasks. Add topics you want to study after your current revision or mock analysis.</div>')+'</div><div class="section-head"><div><div class="eyebrow">HISTORY</div><h3>Completed tasks</h3></div></div><div class="panel">'+(done.length?done.slice(0,15).map(function(t){return '<div class="task-line completed"><span>'+esc(t.title)+'</span><small>Completed '+dateLabel(t.completedAt)+'</small></div>';}).join(""):'<div class="empty">Completed tasks will be kept here.</div>')+'</div>';return h;}
+function taskModal(t,prefill){openModal('<div class="modal-head"><div><div class="eyebrow">STUDY PLANNER</div><h3>'+(t?"Edit task":"Add a task")+'</h3></div><button class="icon-btn" data-action="close">×</button></div><form id="task-form" data-id="'+esc(t?t.id:"")+'"><div class="field"><label>Task / topic *</label><input name="title" required placeholder="e.g. Revise OS deadlocks" value="'+esc(t?t.title:(prefill||""))+'"></div><div class="field"><label>Task type</label><select name="recurring"><option value="no" '+(!t||!t.recurring?"selected":"")+'>One-time task with optional deadline</option><option value="yes" '+(t&&t.recurring?"selected":"")+'>Recurring every day</option></select></div><div class="field"><label>Deadline (for one-time tasks)</label><input type="date" name="deadline" value="'+esc(t?t.deadline||"":"")+'"></div><div class="form-actions"><button type="submit" class="btn primary">Save task</button></div></form>');}
+function settings(){return '<div class="page-heading"><div class="eyebrow">YOUR DATA</div><h2>Settings & backup</h2><p>Your tracker is saved in this browser. Export backups regularly.</p></div><div class="panel"><h3>Backup & restore</h3><p class="muted small">Export includes your syllabus checklist, question logs, mock tests, question-wise analysis and tasks.</p><div class="button-stack"><button class="btn primary" data-action="export">Export all data (JSON)</button><label class="btn secondary file-btn">Import backup<input type="file" id="import-file" accept="application/json"></label></div></div><div class="panel"><h3>Storage information</h3><p class="muted small">This version continues to use browser localStorage, keeping the app compatible with GitHub Pages and requiring no server. Data is specific to this browser and website URL. Use export/import to move it to another device.</p><div class="metric-row"><span>Mock tests stored</span><b>'+state.mockTests.length+'</b></div><div class="metric-row"><span>Question log days</span><b>'+Object.keys(state.questionLogs).length+'</b></div><div class="metric-row"><span>Tasks stored</span><b>'+state.tasks.length+'</b></div></div><div class="panel"><h3>Reset data</h3><p class="muted small">This permanently clears all tracker data in this browser. Export a backup first.</p><button class="btn danger" data-action="reset">Reset all data</button></div>';}
+function render(){nav();var titles={dashboard:"Preparation overview",syllabus:"Syllabus completion",mocks:"Mock test library",analytics:"Performance analytics",questions:"Daily question tracker",tasks:"Tasks & study queue",settings:"Settings & backup"};$("topbar-sub").textContent=titles[current]||"";var h=current==="dashboard"?dashboard():current==="syllabus"?syllabus():current==="mocks"?mocks():current==="analytics"?analytics():current==="questions"?questions():current==="tasks"?tasks():settings();$("main").innerHTML=h;}
+function exportData(){var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="gate-2027-prep-backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast("Backup exported");}
+function importData(file){var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(!x||typeof x!=="object"||!x.phase1)throw Error("Invalid backup");state=merge(x,defaults());save();render();toast("Backup restored");}catch(e){alert("This file is not a valid GATE tracker backup.");}};r.readAsText(file);}
+document.addEventListener("click",function(e){var goBtn=e.target.closest("[data-go]");if(goBtn){go(goBtn.dataset.go);return;}var action=e.target.closest("[data-action]");if(action){var a=action.dataset.action,id=action.dataset.id;if(a==="close")closeModal();if(a==="new-test")testForm(null);if(a==="edit-test"){var t=state.mockTests.find(function(x){return x.id===id;});if(t)testForm(t);}if(a==="delete-test"){if(confirm("Delete this mock test and its question analysis?")){state.mockTests=state.mockTests.filter(function(x){return x.id!==id;});save();closeModal();go("mocks");}}if(a==="add-day")dayModal(today());if(a==="delete-day"){delete state.questionLogs[action.dataset.key];save();closeModal();render();}if(a==="new-task")taskModal(null);if(a==="queue-question"){var mt=state.mockTests.find(function(x){return x.id===id;});var qi=Number(action.dataset.index),qq=mt&&mt.questions?mt.questions[qi]:null;if(qq){var title=(qq.subject?subjectName(qq.subject)+" — ":"")+(qq.topic||"Review question "+(qi+1));if(qq.category)title+=" ("+qq.category+")";taskModal(null,title);}}if(a==="edit-task"){var tsk=state.tasks.find(function(x){return x.id===id;});if(tsk)taskModal(tsk);}if(a==="remove-task"){if(confirm("Remove this recurring task?")){state.tasks=state.tasks.filter(function(x){return x.id!==id;});save();render();}}if(a==="export")exportData();if(a==="reset"){if(confirm("This will permanently delete all GATE tracker data in this browser. Have you exported a backup?")){state=defaults();save();go("dashboard");}}return;}var test=e.target.closest("[data-test]");if(test){$("main").innerHTML=testDetail(test.dataset.test);current="test-detail";$("topbar-sub").textContent="Mock test analysis";return;}var day=e.target.closest("[data-day]");if(day){dayModal(day.dataset.day);}});
+document.addEventListener("change",function(e){var el=e.target;if(el.matches("[data-syllabus]")){var id=el.dataset.syllabus,field=el.dataset.field;state.phase1[id][field]=el.checked;save();render();}if(el.matches("[data-rec]")){var t=state.tasks.find(function(x){return x.id===el.dataset.rec;});if(t){t.completedDates=t.completedDates||[];var k=today();if(el.checked&&t.completedDates.indexOf(k)<0)t.completedDates.push(k);if(!el.checked)t.completedDates=t.completedDates.filter(function(x){return x!==k;});save();render();}}if(el.matches("[data-once]")){var t=state.tasks.find(function(x){return x.id===el.dataset.once;});if(t){t.done=true;t.completedAt=today();save();render();}}if(el.id==="question-count"){var form=$("test-form");if(form){var body=$("question-rows"),oldRows=Array.from(body.querySelectorAll("tr")).map(function(tr){var o={};tr.querySelectorAll("[data-q]").forEach(function(x){o[x.dataset.q]=x.value;});return o;}),target=Math.max(1,Math.min(100,n(el.value)||65));while(oldRows.length<target)oldRows.push({});body.innerHTML=oldRows.slice(0,target).map(function(q,i){return questionRow(i+1,q);}).join("");}}if(el.id==="import-file"&&el.files[0])importData(el.files[0]);});
+document.addEventListener("submit",function(e){if(e.target.id==="day-form"){e.preventDefault();var f=new FormData(e.target),k=f.get("date"),subs=Array.from(e.target.querySelectorAll("[name=day-sub]:checked")).map(function(x){return x.value;});state.questionLogs[k]={count:Math.max(0,Math.floor(n(f.get("count")))),subjects:subs};save();closeModal();render();}if(e.target.id==="test-form"){e.preventDefault();saveTestForm(e.target);}if(e.target.id==="task-form"){e.preventDefault();var f=new FormData(e.target),id=e.target.dataset.id||("task-"+Date.now()),old=state.tasks.find(function(x){return x.id===id;}),rec=f.get("recurring")==="yes",obj={id:id,title:f.get("title").trim(),recurring:rec,deadline:rec?"":f.get("deadline"),done:old?old.done:false,completedAt:old?old.completedAt:"",completedDates:old?old.completedDates||[]:[]};if(old)Object.assign(old,obj);else state.tasks.push(obj);save();closeModal();go("tasks");}});
+$("bottomnav").addEventListener("click",function(e){var b=e.target.closest("[data-view]");if(b)go(b.dataset.view);});
+$("modal-overlay").addEventListener("click",closeModal);
+state=load();render();
 })();
 </script>
 </body>
